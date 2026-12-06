@@ -1,0 +1,103 @@
+.routemap {
+  padding: var(--s-4) var(--s-4) var(--s-3);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.routemap svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.routemap__path {
+  fill: none;
+  stroke: var(--caramel);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: route-draw 2.8s var(--ease-inout) 0.3s forwards;
+}
+
+.routemap__stop {
+  opacity: 0;
+  animation: route-pop 0.6s var(--ease-spring) forwards;
+  animation-delay: calc(0.5s + var(--i) * 0.4s);
+}
+
+.routemap__halo {
+  fill: color-mix(in srgb, var(--caramel) 24%, transparent);
+  animation: float-y 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+
+.routemap__dot {
+  fill: var(--caramel);
+}
+
+.routemap__num {
+  font: 700 12px var(--font-body);
+  fill: var(--espresso);
+}
+
+.routemap__label {
+  font: 600 17px var(--font-body);
+  fill: var(--cream);
+}
+
+.routemap__legend {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  counter-reset: stop;
+}
+
+.routemap__legend li {
+  counter-increment: stop;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-xs);
+  color: var(--text-soft);
+}
+
+.routemap__legend li::before {
+  content: counter(stop);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--espresso);
+  background: var(--caramel);
+  flex-shrink: 0;
+}
+
+@keyframes route-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes route-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .routemap__label {
+    display: none;
+  }
+
+  .routemap__legend {
+    display: grid;
+  }
+}

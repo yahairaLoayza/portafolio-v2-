@@ -1,0 +1,51 @@
+.wordcycle {
+  display: grid;
+  gap: var(--s-4);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--r-xl);
+  background: var(--espresso);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.wordcycle__word {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  color: var(--caramel-bright);
+  animation: word-in 0.7s var(--ease-out) both;
+}
+
+.wordcycle__steps {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.wordcycle__steps i {
+  height: 4px;
+  flex: 1;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--latte) 20%, transparent);
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.wordcycle__steps i.is-on {
+  background: var(--caramel);
+}
+
+.wordcycle--static {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--caramel-bright);
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(60%) rotateX(50deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,220 @@
+.flow[data-tone] {
+  background: transparent;
+  width: 100%;
+}
+
+.flow svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.flow-node {
+  fill: color-mix(in srgb, var(--cacao) 78%, transparent);
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.flow-sheet {
+  fill: var(--cream);
+}
+
+.flow-sheet-head {
+  fill: var(--caramel);
+}
+
+.flow-line-dark {
+  fill: color-mix(in srgb, var(--cacao) 38%, transparent);
+}
+
+.flow-line-soft {
+  fill: color-mix(in srgb, var(--latte) 36%, transparent);
+}
+
+.flow-frame {
+  fill: none;
+  stroke: var(--caramel);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.flow-scan {
+  fill: color-mix(in srgb, var(--caramel) 62%, transparent);
+  animation: flow-scan 3.6s ease-in-out infinite;
+}
+
+.flow-head {
+  fill: var(--caramel);
+}
+
+.flow-row {
+  fill: color-mix(in srgb, var(--latte) 30%, transparent);
+  animation: flow-row 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.28s);
+}
+
+.flow-ok {
+  fill: color-mix(in srgb, var(--caramel) 24%, transparent);
+  stroke: var(--caramel);
+  stroke-width: 1.5;
+}
+
+.flow-check {
+  fill: none;
+  stroke: var(--caramel-bright);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  animation: flow-check 3.6s ease-in-out infinite;
+}
+
+.flow-badge {
+  fill: color-mix(in srgb, var(--copper) 34%, transparent);
+  stroke: var(--copper-bright);
+  stroke-width: 1;
+}
+
+.flow-badge-text {
+  fill: var(--cream);
+  font: 600 13px var(--font-body);
+}
+
+.flow-link {
+  fill: none;
+  stroke: var(--caramel);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+  animation: flow-dash 1.2s linear infinite;
+}
+
+.flow-arrow {
+  fill: var(--caramel);
+}
+
+.flow-dot {
+  fill: var(--caramel-bright);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--caramel));
+  animation: flow-dot 3.6s linear infinite;
+}
+
+.flow-dot--2 {
+  animation-delay: 1.2s;
+}
+
+.flow-dot--3 {
+  animation-delay: 2.4s;
+}
+
+.flow-label {
+  fill: var(--latte);
+  font: 600 16px var(--font-body);
+}
+
+.flow__steps {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  counter-reset: step;
+}
+
+.flow__steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-xs);
+  color: var(--text-soft);
+}
+
+.flow__steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--caramel);
+  color: var(--espresso);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@keyframes flow-scan {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(70px);
+  }
+}
+
+@keyframes flow-row {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40%,
+  70% {
+    opacity: 1;
+  }
+}
+
+@keyframes flow-check {
+  0%,
+  55% {
+    stroke-dashoffset: 60;
+  }
+  80%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@keyframes flow-dot {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  4% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+    transform: translateX(50px);
+  }
+  33%,
+  100% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+}
+
+@media (max-width: 640px) {
+  .flow-label {
+    display: none;
+  }
+
+  .flow__steps {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-check {
+    stroke-dashoffset: 0;
+  }
+
+  .flow-row {
+    opacity: 1;
+  }
+}

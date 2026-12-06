@@ -1,0 +1,164 @@
+@property --spin {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.orbit {
+  --size: 520px;
+  --ring-tilt: 62deg;
+  --rad-a: 175px;
+  --rad-b: 250px;
+  --link: 56px;
+  --chip-w: 86px;
+  --chip-h: 34px;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: var(--size);
+  perspective: 1100px;
+}
+
+.orbit__glow {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--caramel) 38%, transparent), transparent 68%);
+  filter: blur(30px);
+  animation: float-y 8s ease-in-out infinite;
+}
+
+.orbit__scene {
+  position: relative;
+  width: var(--size);
+  max-width: 100%;
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.6s var(--ease-out);
+}
+
+.orbit__ring {
+  position: absolute;
+  left: calc(50% - var(--rad));
+  top: calc(50% - var(--rad));
+  width: calc(var(--rad) * 2);
+  height: calc(var(--rad) * 2);
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--ring-tilt)) rotateZ(var(--spin));
+  animation: orbit-spin 24s linear infinite;
+}
+
+.orbit__ring--a {
+  --rad: var(--rad-a);
+}
+
+.orbit__ring--b {
+  --rad: var(--rad-b);
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+
+.orbit:hover .orbit__ring {
+  animation-play-state: paused;
+}
+
+.orbit__link,
+.orbit__chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  transform: rotate(var(--a)) translateX(var(--rad)) rotate(calc(var(--a) * -1)) rotateZ(calc(var(--spin) * -1))
+    rotateX(calc(var(--ring-tilt) * -1));
+}
+
+.orbit__link {
+  width: var(--link);
+  height: var(--link);
+  margin: calc(var(--link) / -2) 0 0 calc(var(--link) / -2);
+  border-radius: 50%;
+  color: var(--espresso);
+  background: var(--cream);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--dur) var(--ease-out), background-color var(--dur-fast);
+}
+
+.orbit__link:hover {
+  background: var(--caramel-bright);
+  box-shadow: var(--shadow-glow);
+}
+
+.orbit__link img {
+  width: 55%;
+  height: 55%;
+  object-fit: contain;
+}
+
+.orbit__chip {
+  width: var(--chip-w);
+  height: var(--chip-h);
+  margin: calc(var(--chip-h) / -2) 0 0 calc(var(--chip-w) / -2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--latte);
+  background: color-mix(in srgb, var(--cacao) 85%, transparent);
+  border: 1px solid var(--border-strong);
+}
+
+.orbit__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 136px;
+  height: 136px;
+  margin: -68px 0 0 -68px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--espresso);
+  background: radial-gradient(circle at 35% 30%, var(--caramel-bright), var(--caramel) 60%, var(--copper));
+  box-shadow: var(--shadow-glow);
+  animation: pulse-ring 2.4s ease-out infinite;
+  transition: transform var(--dur) var(--ease-spring);
+}
+
+.orbit__core:hover {
+  transform: scale(1.12);
+}
+
+@keyframes orbit-spin {
+  to {
+    --spin: 360deg;
+  }
+}
+
+@media (max-width: 560px) {
+  .orbit {
+    --size: 340px;
+    --rad-a: 108px;
+    --rad-b: 156px;
+    --link: 46px;
+    --chip-w: 70px;
+    --chip-h: 28px;
+  }
+
+  .orbit__core {
+    width: 96px;
+    height: 96px;
+    margin: -48px 0 0 -48px;
+    font-size: var(--fs-xs);
+  }
+}

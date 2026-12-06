@@ -1,0 +1,29 @@
+.layout {
+  position: relative;
+  overflow-x: clip;
+  min-height: 100vh;
+  background: var(--espresso);
+}
+
+.layout__main {
+  position: relative;
+  display: block;
+  animation: page-enter 0.7s var(--ease-out) backwards;
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--s-4);
+  top: -4rem;
+  z-index: 200;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--r-pill);
+  background: var(--caramel);
+  color: var(--espresso);
+  font-weight: 600;
+  transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: var(--s-4);
+}

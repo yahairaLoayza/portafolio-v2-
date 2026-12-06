@@ -1,0 +1,95 @@
+.bughunt {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.bughunt__hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+  font-size: var(--fs-sm);
+  color: var(--text-soft);
+}
+
+.bughunt__hud strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  color: var(--caramel-bright);
+}
+
+.bughunt__arena {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border-strong);
+  background-color: var(--espresso-deep);
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  touch-action: manipulation;
+}
+
+.bughunt__arena.is-playing {
+  cursor: crosshair;
+  border-color: var(--caramel);
+}
+
+.bughunt__bug {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  color: var(--espresso);
+  background: var(--caramel);
+  box-shadow: var(--shadow-glow);
+  animation: bug-in 0.35s var(--ease-spring) both, bug-wiggle 0.5s ease-in-out 0.35s infinite alternate;
+}
+
+.bughunt__bug:hover {
+  background: var(--caramel-bright);
+}
+
+.bughunt__panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: var(--s-4);
+  place-content: center;
+  justify-items: center;
+  padding: var(--s-5);
+  text-align: center;
+}
+
+.bughunt__panel h3 {
+  font-size: var(--fs-2xl);
+}
+
+.bughunt__panel p {
+  max-width: 28rem;
+  color: var(--text-soft);
+}
+
+@keyframes bug-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bug-wiggle {
+  from {
+    rotate: -10deg;
+  }
+  to {
+    rotate: 10deg;
+  }
+}

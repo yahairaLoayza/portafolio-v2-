@@ -1,0 +1,89 @@
+.side-dock {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  z-index: 90;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: 10px;
+  border-radius: var(--r-xl);
+  background: color-mix(in srgb, var(--espresso) 70%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+}
+
+.side-dock__progress {
+  position: absolute;
+  left: -1px;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--latte) 14%, transparent);
+  overflow: hidden;
+}
+
+.side-dock__progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--caramel);
+  transform-origin: top center;
+  transform: scaleY(var(--page-progress, 0));
+}
+
+.side-dock__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--latte);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+
+.side-dock__item:hover {
+  background: color-mix(in srgb, var(--latte) 12%, transparent);
+  transform: scale(1.08);
+}
+
+.side-dock__item.active {
+  background: var(--caramel);
+  color: var(--espresso);
+}
+
+.side-dock__label {
+  position: absolute;
+  left: calc(100% + 18px);
+  top: 50%;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cream);
+  background: var(--espresso);
+  border: 1px solid var(--border);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-8px, -50%);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.side-dock__item:hover .side-dock__label,
+.side-dock__item:focus-visible .side-dock__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (min-width: 1100px) {
+  .side-dock {
+    display: flex;
+  }
+}

@@ -1,0 +1,121 @@
+.contact-bar[data-tone] {
+  position: relative;
+  background: var(--bg-alt);
+  padding-block: var(--s-6) var(--s-5);
+  padding-top: calc(var(--s-6) + var(--r-xl) * 0.8);
+}
+
+.contact-bar__ticker {
+  overflow: hidden;
+  margin-bottom: var(--s-6);
+}
+
+.contact-bar__hero {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+  padding-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-bar__copy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.contact-bar__copy h2 {
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  color: var(--cream);
+}
+
+.contact-bar__copy p {
+  max-width: 28rem;
+  font-size: var(--fs-md);
+  color: var(--text-soft);
+}
+
+.contact-bar__btn {
+  padding: 1.15rem 2rem;
+  font-size: var(--fs-md);
+}
+
+.contact-bar__grid {
+  display: grid;
+  gap: var(--s-6);
+  padding-block: var(--s-5);
+}
+
+.contact-bar__id {
+  display: grid;
+  gap: var(--s-1);
+  color: var(--text-mute);
+  font-size: var(--fs-sm);
+}
+
+.contact-bar__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--cream);
+}
+
+.contact-bar__links {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.contact-bar__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--latte);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.contact-bar__links a:hover {
+  color: var(--caramel-bright);
+  transform: translateX(6px);
+}
+
+.contact-bar__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--espresso);
+  flex-shrink: 0;
+}
+
+.contact-bar__icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.contact-bar__legal {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--border);
+  color: var(--text-mute);
+  font-size: var(--fs-xs);
+}
+
+@media (min-width: 960px) {
+  .contact-bar__hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 820px) {
+  .contact-bar__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.contact-bar__hero > * {
+  min-width: 0;
+}
